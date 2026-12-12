@@ -1,0 +1,10 @@
+---
+modal-id: 36
+date: 2022-05-01
+project-date: May 2022
+title: ActorNet
+category: Network analysis
+github: https://github.com/Aveek-Saha/ActorNet
+description: A graph of actors who have worked together in films or television. The more often two actors share a credit, the more weight their connection carries.
+note: The script collects credits from TMDb and exports the network as a GML file. I used Gephi to draw the graph above.
+---

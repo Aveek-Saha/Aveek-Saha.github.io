@@ -1,4 +1,5 @@
 ---
+import ProjectIcon from '../../components/ProjectIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { site } from '../../data/site';
@@ -18,7 +19,7 @@ const projects = await getProjects();
         <li>
           <a href={projectPath(project)}>
             <span class="number">{String(index + 1).padStart(2, '0')}</span>
-            <img src={`/img/portfolio/${project.data.img}`} alt="" loading="lazy" />
+            <ProjectIcon slug={project.slug} size={32} />
             <strong>{project.data.title}</strong>
             <span class="category">{project.data.category}</span>
             <time datetime={project.data.date.toISOString()}>{project.data['project-date']}</time>
@@ -39,14 +40,13 @@ const projects = await getProjects();
   ol { margin: 0; padding: 0; list-style: none; }
   li { border-bottom: 1px solid var(--border); }
   li > a { display: grid; grid-template-columns: 38px 48px minmax(180px, 1.4fr) minmax(150px, 1fr) 120px 18px; align-items: center; gap: 18px; min-height: 82px; padding: 12px 72px; color: var(--weak); font-size: 11px; text-decoration: none; }
-  li > a:hover { background: var(--hover); color: var(--fg); }
-  img { width: 46px; aspect-ratio: 1; padding: 7px; object-fit: contain; background: var(--surface); }
+  li > a:is(:hover,:focus-visible) { background: var(--hover); color: var(--fg); }
   strong { color: var(--fg); font: 600 17px var(--sans); }
   time { font-size: 10px; }
   @media (max-width: 800px) {
     .projects-page { padding-top: 58px; }
     .projects-header { padding: 56px 24px; }
-    li > a { grid-template-columns: 28px 42px 1fr 18px; gap: 12px; padding-inline: 24px; }
+    li > a { grid-template-columns: 24px 32px minmax(0, 1fr) 18px; gap: 12px; padding-inline: 24px; }
     .category, time { display: none; }
   }
 </style>

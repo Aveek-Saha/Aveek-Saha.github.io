@@ -1,0 +1,12 @@
+---
+modal-id: 38
+date: 2024-04-26
+project-date: April 2024
+title: Paxos DB
+category: Distributed systems
+github: https://github.com/Aveek-Saha/paxos-db
+featured: 1
+summary: Replication with Multi-Paxos
+description: A replicated key-value store that uses Multi-Paxos to agree on updates. A client can send a request to any replica.
+note: The replica that receives the request becomes the proposer for that round. Each replica can also act as an acceptor and a learner. The coordinator only helps replicas discover each other, so it stays out of the request path.
+---

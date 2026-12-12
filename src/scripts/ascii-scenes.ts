@@ -16,9 +16,9 @@ const pausePreference = 'portfolio-animation-paused';
 
 function readPausePreference() {
   try {
-    return localStorage.getItem(pausePreference) === 'true';
+    return localStorage.getItem(pausePreference);
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -95,10 +95,13 @@ export function initialiseAsciiScenes(fields: HTMLElement[]) {
     let renderedFrames = 0;
     let animationFrame = 0;
     let isVisible = true;
-    let userPaused = readPausePreference();
+    let preference = readPausePreference();
+    let userPaused = preference === null ? reducedMotion.matches : preference === 'true';
 
     function updateToggle() {
-      animationToggle.textContent = userPaused ? 'Start animation' : 'Stop animation';
+      animationToggle.hidden = false;
+      animationToggle.title = userPaused ? 'Resume animation' : 'Pause animation';
+      animationToggle.setAttribute('aria-label', animationToggle.title);
       animationToggle.setAttribute('aria-pressed', String(userPaused));
     }
 
@@ -143,17 +146,19 @@ export function initialiseAsciiScenes(fields: HTMLElement[]) {
       animationFrame = requestAnimationFrame(animate);
     }
 
-    function resize() {
-      const width = Math.max(1, field.clientWidth);
-      const height = Math.max(1, field.clientHeight);
+    const resize = () => {
+      const width = Math.max(1, mount.clientWidth);
+      const height = Math.max(1, mount.clientHeight);
       camera.aspect = width / height;
+      camera.position.z = 7.6 / Math.min(1, camera.aspect);
       camera.updateProjectionMatrix();
       effect.setSize(width, height);
       render(performance.now(), false);
-    }
+    };
 
     animationToggle.addEventListener('click', () => {
       userPaused = !userPaused;
+      preference = String(userPaused);
       writePausePreference(userPaused);
       updateToggle();
       if (!userPaused) lastFrame = 0;
@@ -161,7 +166,7 @@ export function initialiseAsciiScenes(fields: HTMLElement[]) {
     });
 
     const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(field);
+    resizeObserver.observe(mount);
 
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
@@ -170,7 +175,11 @@ export function initialiseAsciiScenes(fields: HTMLElement[]) {
     visibilityObserver.observe(field);
 
     document.addEventListener('visibilitychange', syncMotion);
-    reducedMotion.addEventListener('change', syncMotion);
+    reducedMotion.addEventListener('change', () => {
+      if (preference === null) userPaused = reducedMotion.matches;
+      updateToggle();
+      syncMotion();
+    });
     updateToggle();
     resize();
     syncMotion();

@@ -7,7 +7,10 @@ export interface Project {
     layout?: string;
     'modal-id': number;
     date: Date;
-    img: string;
+    img?: string;
+    featured?: number;
+    summary?: string;
+    note?: string;
     title: string;
     alt?: string;
     'project-date': string;
@@ -51,7 +54,8 @@ function escapeRegExp(value: string) {
 }
 
 export function projectDescription(project: Project) {
-  let description = project.data.description ?? '';
+  // Older entries end with a credit for the retired PNG icons.
+  let description = (project.data.description ?? '').replace(/<div>.*flaticon\.com.*<\/div>/i, '');
 
   for (const url of [project.data.github, project.data.website].filter((value): value is string => Boolean(value))) {
     description = description.replace(

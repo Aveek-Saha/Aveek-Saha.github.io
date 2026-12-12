@@ -85,7 +85,7 @@ export class GpuAsciiEffect {
           );
           float glyph = texture2D(glyphAtlas, glyphUv).r;
           glyph = smoothstep(0.06, 0.72, glyph);
-          gl_FragColor = vec4(asciiColor * glyph, 1.0);
+          gl_FragColor = vec4(mix(vec3(7., 7., 8.) / 255., asciiColor, glyph), 1.0);
         }
       `,
     });

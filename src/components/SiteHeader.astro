@@ -1,4 +1,6 @@
 ---
+import { site } from '../data/site';
+
 interface Props {
   nameTarget?: string;
 }
@@ -11,13 +13,30 @@ const { nameTarget } = Astro.props;
     <img class="brand-mark" src="/favicon.ico" alt="" width="30" height="30" />
     <b class="brand-name">Aveek Saha</b>
   </a>
+  <nav aria-label="Main">
+    <a href={nameTarget ? '#projects' : '/projects/'}>Projects</a>
+    <a href={site.github}>GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 
 <style>
   .site-header { position: fixed; z-index: 50; top: 0; left: 50%; display: flex; width: min(var(--shell), 100%); min-height: 62px; align-items: center; padding: 0 24px; transform: translateX(-50%); border: 1px solid var(--border); border-top: 0; background: var(--header); backdrop-filter: blur(14px); }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
-  .brand-mark { display: block; width: 30px; height: 30px; object-fit: contain; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; min-height: 44px; }
+  nav { display: flex; gap: clamp(14px, 3vw, 32px); margin-left: auto; font-size: 13px; }
+  nav a { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--text); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { color: var(--fg); }
+  nav span { color: var(--weak); }
   .brand-name { font-size: 12px; font-weight: 600; }
+  @media (max-width: 500px) {
+    nav { font-size: 12px; }
+    nav span { display: none; }
+  }
+  @media (max-width: 350px) {
+    nav { gap: 10px; font-size: 11px; }
+    .brand { gap: 6px; }
+    .brand-name { font-size: 11px; }
+  }
+  .brand-mark { display: block; width: 30px; height: 30px; object-fit: contain; }
   .site-header[data-name-target] .brand-name { visibility: hidden; opacity: 0; transform: translateX(-4px); }
   .site-header[data-name-target].name-visible .brand-name { visibility: visible; opacity: 1; transform: translateX(0); }
   @media (prefers-reduced-motion: no-preference) {
@@ -35,7 +54,7 @@ const { nameTarget } = Astro.props;
     if (target) {
       const observer = new IntersectionObserver(([entry]) => {
         header.classList.toggle('name-visible', !entry.isIntersecting);
-      });
+      }, { rootMargin: `-${header.offsetHeight}px 0px 0px` });
 
       observer.observe(target);
     } else {

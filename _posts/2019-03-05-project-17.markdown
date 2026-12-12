@@ -8,6 +8,9 @@ alt: image-alt
 project-date: March 2019
 category: Cloud Computing
 github: https://github.com/Aveek-Saha/Orca-strator
-description: A container orchestration system that implements load balancing, auto scaling and fault tolerance, that can be used with any containerised application. The scaling and health checking rules can also be customised. <br> Check it out on GitHub<a href="https://github.com/Aveek-Saha/Orca-strator"> Orca-strator!</a> <br><div>Icons made by <a href="https://www.freepik.com/" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
+featured: 2
+summary: Container orchestration
+note: We split recovery and scaling into two loops. Every two seconds, the orchestrator checks each container and restarts unhealthy ones on the same port. Every two minutes, it uses the request count from that window to adjust capacity.
+description: We built a container orchestrator for a microservices API. It routes requests in round-robin order, scales the number of containers with traffic and lets each application define its own health checks.
 
 ---

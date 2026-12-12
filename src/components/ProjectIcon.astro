@@ -1,0 +1,49 @@
+---
+interface Props { slug: string; size?: number }
+const { slug, size = 44 } = Astro.props;
+
+// All project marks share a 32-unit canvas and stroke.
+const icons: Record<string, string> = {
+  'paxos-db': 'M3 8l6-4 6 4v7l-6 4-6-4zM3 8l6 4 6-4M9 12v7M17 17l6-4 6 4v7l-6 4-6-4zM17 17l6 4 6-4M23 21v7M20 5h6v5M12 27H6v-5',
+  'orca-strator': 'M11 3h10v8H11zM3 21h10v8H3zM19 21h10v8H19zM16 11v5M8 21v-5h16v5',
+  'two-phase-commit': 'M4 5h17v7M11 20v7h17V10h-7M15 10h-4v4M4 5v17h7M10 9l-3 3 3 3M16 20l4 3 6-8',
+  'fuse-filesystem': 'M3 12V6h10l3 4h13v16H3zM3 15h26M20 21h4',
+  viraliq: 'M3 6h20v9M3 6v18h11M10 11l6 4-6 4zM26 21a5 5 0 1 1-10 0 5 5 0 1 1 10 0M25 25l4 4',
+  tweego: 'M20 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M29 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 26a3 3 0 1 1-6 0 3 3 0 1 1 6 0M28 26a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 7l5 6M19 14l5-4M14 20l-3 4M19 19l4 5',
+  'movie-script-database': 'M4 14l24-5v17H4zM4 14L3 8l23-5 2 6M9 7l4 5M17 5l4 5M4 16h24M10 21h8',
+  'gist-blog': 'M5 3h15l7 7v19H5zM20 3v8h7M10 10h4M10 16h12M10 21h8',
+  'pix-2-ascii': 'M3 7h26v18H3zM12 13l-4 3 4 3M20 13l4 3-4 3M17 12l-2 8',
+  'dusk-player': 'M4 20v-5a12 12 0 0 1 24 0v5M4 17h6v10H7q-3 0-3-4zM28 17h-6v10h3q3 0 3-4zM14 15v5M18 12v11',
+  'wordle-solver': 'M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM18 23l4 4 7-9',
+  actornet: 'M20 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0M8 27v-3a8 8 0 0 1 16 0v3M3 11v10M29 11v10',
+  'pac-man-ai': 'M4 28V4h24v24H12v-8h8v-8h-8M4 14h3M24 20h4',
+  'github-profile-badges': 'M3 8h26v16H3zM14 8v16M7 16h3M18 16h7',
+  'cleps-bot': 'M4 10h24v16H4zM16 10V4M10 16v3M22 16v3M13 22h6',
+  'fire-chess': 'M6 28h20l-2-5H8zM11 23l2-10h6l2 10M11 13h10M16 3v10M12 7h8',
+  'snake-qr': 'M4 4h8v8H4zM20 4h8v8h-8zM4 20h8v8H4zM20 19h8v5h-8v4',
+  'spotify-box': 'M10 23V7l17-3v16M10 23a4 4 0 1 1-8 0 4 4 0 1 1 8 0M27 20a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  'blog-box': 'M4 6h24v20H4zM9 12h14M9 17h10M9 22h6',
+  'covid-19-analysis': 'M3 4v23h26M7 21l7-8 5 3 9-11',
+  'twitter-fake-net': 'M16 3L3 27h26zM16 11v7M16 22v1',
+  intal: 'M12 4L8 28M24 4l-4 24M4 12h24M4 20h24',
+  'pixel-weather': 'M9 24a5 5 0 0 1 0-10 8 8 0 0 1 16 1 4.5 4.5 0 0 1 0 9zM5 5l2 2M3 10H1M11 4V2',
+  'stock-price-forecasting': 'M4 26h24M4 21l8-9 6 5L28 6M20 6h8v8',
+  'cricket-score-predictor': 'M5 20L20 5l7 7-15 15zM4 28l5-5M28 24a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  ytdx: 'M5 21v6h22v-6M16 4v16M9 13l7 7 7-7',
+  'js-data-structs': 'M12 4H6v24h6M20 4h6v24h-6M12 16h8',
+  'github-download-stats': 'M4 28h24M8 22v-6M16 22V9M24 22V4',
+  'online-chess-website': 'M5 4v8l4 3-2 12h18l-2-12 4-3V4h-5v5h-4V4h-4v5h-4V4zM9 15h14',
+  'chrome-t-rex-game': 'M4 15h7l6-9h10v9h-7v7h-4v5M11 27v-5L4 19zM22 10h1',
+  taskify: 'M4 9l3 3 5-7M4 22l3 3 5-7M16 10h12M16 23h12',
+  'hasty-heroes': 'M3 26h9v-6h8v-6h9M5 14L15 4M8 4h7v7',
+  dashflix: 'M3 6h26v20H3zM13 11l8 5-8 5z',
+  'todo-app': 'M4 4h24v24H4zM9 16l5 5 9-11',
+  'btc-price-tracker': 'M8 7h10a4.5 4.5 0 0 1 0 9H11h9a4.5 4.5 0 0 1 0 9H8M11 7v18M14 3v4M19 3v4M14 25v4M19 25v4',
+  'e-commerce-website': 'M6 10h20l2 18H4zM11 14V8a5 5 0 0 1 10 0v6',
+  'word-suggestion-and-spellcheck-app': 'M3 23L11 5l8 18M6 17h10M18 25l4 3 7-10',
+  'blood-donation-website': 'M16 3Q6 16 6 20a10 10 0 0 0 20 0Q26 16 16 3zM16 14v10M11 19h10',
+};
+---
+<svg width={size} height={size} viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d={icons[slug] ?? 'M3 16l13-13 13 13-13 13z'} />
+</svg>

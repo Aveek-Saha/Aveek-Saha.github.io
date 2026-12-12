@@ -8,6 +8,9 @@ alt: image-alt
 project-date: February 2022
 category: Social Network Analysis
 github: https://github.com/Aveek-Saha/tweego
-description: Generate second order ego networks for users from Twitter. Create egocentric graphs with the twitter api.<br> Check it out on GitHub <a href="https://github.com/Aveek-Saha/tweego">Tweego</a>! <br><div><a href="https://www.flaticon.com/free-icons/teamwork" title="teamwork icons">Teamwork icons created by Becris - Flaticon</a></div>
+featured: 6
+summary: Map follower networks
+note: Collecting two hops of followers can take multiple sessions. Tweego saves user records and follower lists separately so collection can resume later. The final GML file opens in Gephi.
+description: Tweego maps a Twitter account’s followers and the people who follow them.<br> Check it out on GitHub <a href="https://github.com/Aveek-Saha/tweego">Tweego</a>! <br><div><a href="https://www.flaticon.com/free-icons/teamwork" title="teamwork icons">Teamwork icons created by Becris - Flaticon</a></div>
 
 ---

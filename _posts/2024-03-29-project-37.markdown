@@ -1,0 +1,12 @@
+---
+modal-id: 37
+date: 2024-03-29
+project-date: March 2024
+title: Two-Phase Commit
+category: Distributed systems
+github: https://github.com/Aveek-Saha/two-phase-commit
+featured: 3
+summary: Consistent writes over gRPC
+description: A distributed key-value store in Java. Multiple clients can read and update the store over gRPC while a coordinator keeps the replicas consistent.
+note: Before a write goes through, the coordinator asks each replica to prepare. If a replica cannot commit or fails to respond in time, the coordinator can abort the write. The benchmark client runs 100 requests of each type in parallel.
+---

@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import actor from '../assets/projects/actor-net.png';
+import dusk from '../assets/projects/dusk-player.png';
+import weather from '../assets/projects/pixel-weather.png';
+
+const { slug } = Astro.props as { slug: string };
+const screenshots = {
+  actornet: { src: actor, alt: 'Gephi network of actors connected through shared screen credits' },
+  'pixel-weather': { src: weather, alt: 'Pixel Weather over a mountain wallpaper on a Linux desktop' },
+  'dusk-player': { src: dusk, alt: 'Dusk Player showing album artwork beside the playback controls' },
+};
+const screen = screenshots[slug as keyof typeof screenshots];
+const flows: Record<string, string[]> = {
+  'paxos-db': ['Client', 'Proposer', 'Acceptors'],
+  'two-phase-commit': ['Prepare', 'Collect votes', 'Commit or abort'],
+  'fuse-filesystem': ['File operation', 'FUSE', 'C callback'],
+  'movie-script-database': ['Collect scripts', 'Match films', 'Parse dialogue'],
+  viraliq: ['Video frames', 'Embeddings', 'Image search'],
+};
+const flow = flows[slug];
+const spokes = Array.from({length: 7}, (_, i) => i * 360 / 7);
+---
+{screen && <Image src={screen.src} alt={screen.alt} width={Math.min(screen.src.width, 1400)} format="webp" quality={88} />}
+{slug === 'tweego' && (
+  <figure>
+    <svg viewBox="0 0 600 292" role="img" aria-label="Illustration of a two-hop network with seven direct followers and their followers">
+      <g transform="translate(300 146)">
+        {spokes.map(angle => (
+          <g transform={`rotate(${angle})`}>
+            <path d="M0 0V-70" />
+            {[-52, -18, 18, 52].map(turn => (
+              <g transform={`translate(0 -70) rotate(${turn})`}>
+                <path d="M0 0V-54" />
+                <circle cy="-54" r="4" fill="var(--weak)" />
+              </g>
+            ))}
+            <circle cy="-70" r="7" />
+          </g>
+        ))}
+        <circle r="12" fill="var(--accent)" />
+      </g>
+    </svg>
+    <figcaption>Example network · One account, its followers and their followers</figcaption>
+  </figure>
+)}
+{slug === 'orca-strator' && (
+  <figure class="architecture">
+    <svg viewBox="0 0 560 224" role="img" aria-label="HTTP requests pass through a round-robin load balancer to containers. The orchestrator adjusts capacity every two minutes and checks health every two seconds.">
+      <g fill="none" stroke="var(--weak)">
+        <rect x="160" y="46" width="154" height="46" rx="4" />
+        <rect x="160" y="152" width="154" height="46" rx="4" />
+        <path d="M100 69H156m-6-5 6 5-6 5M314 69H434m-7-5 6 5-6 5M370 69V26H434M370 69v43H434" />
+        <path stroke-dasharray="4 5" d="M237 92v60M314 175H486V128" />
+        {[10,53,96].map(y => <rect x="434" y={y} width="104" height="32" rx="3" />)}
+      </g>
+      <g font-size="14" font-family="var(--mono)" text-anchor="middle">
+        <text x="56" y="74">Requests</text>
+        <text x="237" y="74">Round robin</text>
+        <text x="237" y="180">Orchestrator</text>
+        {[31,74,117].map(y => <text x="486" y={y}>Container</text>)}
+        <g fill="var(--text)" font-size="13">
+          <text x="149" y="128">Scale · 2 min</text>
+          <text x="404" y="163">Health · 2 s</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+)}
+{flow && (
+  <ol aria-label="How it works">
+    {flow.map((step, i) => <li>
+      <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
+        {i === 0 && <><circle cx="22" cy="20" r="5" /><circle cx="22" cy="20" r="15" fill="none" stroke="currentColor" /></>}
+        {i === 1 && <><path d="M22 5L37 20 22 35 7 20Z" /><circle cx="22" cy="20" r="4" /></>}
+        {i === 2 && <>{[6,20,34].map(y => <><path d={`M4 20H14L26 ${y}H36`} /><circle cx="36" cy={y} r="4" /></>)}</>}
+      </svg>
+      {step}
+    </li>)}
+  </ol>
+)}
+<style>
+  img, figure, ol { display: block; margin: 36px 0 0; width: 100%; height: auto; border: 1px solid var(--border); background: var(--surface); }
+  figure svg { display: block; width: 100%; }
+  .architecture svg { padding: 12px; }
+  svg { fill: var(--fg); }
+  path { fill: none; stroke: var(--text); stroke-width: 1.4; }
+  figcaption { padding: 12px; text-align: center; color: var(--text); font: 12px/1.6 var(--mono); }
+  ol { display: flex; list-style: none; padding: 32px 0; }
+  li { flex: 1; display: grid; justify-items: center; gap: 12px; position: relative; font: 13px/1.5 var(--mono); text-align: center; padding-inline: 12px; }
+  li + li::before { content: '→'; position: absolute; left: 0; top: 3px; transform: translateX(-50%); font-size: 22px; color: var(--weak); }
+  @media (max-width: 560px) {
+    .architecture svg { padding: 4px; }
+    ol { flex-direction: column; gap: 40px; padding: 24px; }
+    li + li::before { content: '↓'; left: 50%; top: -36px; }
+  }
+</style>
