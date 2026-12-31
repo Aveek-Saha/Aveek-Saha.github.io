@@ -27,7 +27,7 @@ function hexToRgb(hex: string): Rgb {
 
 const PRESETS: Record<DitherPresetId, DitherPreset> = {
   'hero-mesh': {
-    // Midnight Steel & Ice: right half on desktop, open upper half above headline on mobile
+    // Midnight Steel & Ice flowing top-down from the top edge, fading into #070708 above hero copy
     colors: ['#070708', '#0D1829', '#1A3454', '#2C5482', '#4778AD', '#96BFE8'].map(hexToRgb),
     stops: [0.0, 0.2, 0.42, 0.64, 0.84, 1.0],
     cellPx: 3.4,
@@ -38,25 +38,25 @@ const PRESETS: Record<DitherPresetId, DitherPreset> = {
         ? [
             [0.2, 0.88, -0.5],
             [0.8, 0.86, -0.5],
-            [0.5, 0.56, -0.38],
+            [0.5, 0.54, -0.4],
             [0.2 + 0.08 * Math.sin(phase), 0.14 + 0.04 * Math.cos(phase), 0.68],
             [0.84 + 0.06 * Math.cos(phase * 0.8), 0.12 + 0.04 * Math.sin(phase), 1.04],
-            [0.66 + 0.07 * Math.sin(phase + 1.4), 0.3 + 0.03 * Math.cos(phase), 0.72],
+            [0.62 + 0.07 * Math.sin(phase + 1.4), 0.28 + 0.03 * Math.cos(phase), 0.72],
           ]
         : [
-            [0.14, 0.3, -0.45],
-            [0.3, 0.78, -0.4],
-            [0.48, 0.52, -0.22],
-            [0.74 + 0.05 * Math.sin(phase), 0.3 + 0.08 * Math.cos(phase), 0.7],
-            [0.96 + 0.03 * Math.cos(phase * 0.8), 0.24 + 0.08 * Math.sin(phase), 1.04],
-            [0.86 + 0.05 * Math.sin(phase + 1.4), 0.84 + 0.06 * Math.cos(phase), 0.84],
+            [0.22, 0.38, -0.58],
+            [0.54, 0.44, -0.5],
+            [0.86, 0.58, -0.45],
+            [0.18 + 0.06 * Math.sin(phase), 0.04 + 0.02 * Math.cos(phase), 0.72],
+            [0.54 + 0.08 * Math.cos(phase * 0.8), 0.04 + 0.025 * Math.sin(phase), 1.02],
+            [0.86 + 0.06 * Math.sin(phase + 1.4), 0.1 + 0.03 * Math.cos(phase), 0.88],
           ];
       let num = 0;
       let den = 0;
-      const sx = mobile ? 0.75 : 1.35;
-      const sy = mobile ? 1.65 : 0.75;
+      const sx = mobile ? 0.75 : 0.65;
+      const sy = mobile ? 1.65 : 2.55;
       for (const [px, py, val] of pts) {
-        const d2 = (u - px) * (u - px) * sx + (v - py) * (v - py) * sy + 0.042;
+        const d2 = (u - px) * (u - px) * sx + (v - py) * (v - py) * sy + 0.038;
         const w = 1 / (d2 * d2);
         num += w * val;
         den += w;
