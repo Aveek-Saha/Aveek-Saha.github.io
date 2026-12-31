@@ -190,23 +190,6 @@ function drawSurface(surface: DitherSurface, elapsedSec: number) {
 
 const INITIAL_SECONDS = 1.6;
 const FRAME_INTERVAL_MS = 45;
-const PAUSE_STORAGE_KEY = 'portfolio-dither-paused';
-
-function readPausePreference(): string | null {
-  try {
-    return localStorage.getItem(PAUSE_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writePausePreference(paused: boolean) {
-  try {
-    localStorage.setItem(PAUSE_STORAGE_KEY, String(paused));
-  } catch {
-    // Toggle still works for the current session when storage is unavailable.
-  }
-}
 
 let initialised = false;
 
@@ -214,26 +197,14 @@ export function initialiseDitherSurfaces() {
   if (initialised) return;
   initialised = true;
 
-  const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-dither-toggle]')];
   const surfaces: DitherSurface[] = [];
   let elapsedSec = INITIAL_SECONDS;
   let lastFrameTs = 0;
   let previousMotionTs: number | null = null;
   let rafId = 0;
-  let userPaused = readPausePreference() === 'true';
-
-  function updateToggles() {
-    const label = userPaused ? 'Play motion' : 'Pause motion';
-    for (const toggle of toggles) {
-      toggle.hidden = false;
-      toggle.title = label;
-      toggle.setAttribute('aria-label', label);
-      toggle.setAttribute('aria-pressed', String(userPaused));
-    }
-  }
 
   function hasActiveSurface() {
-    return !userPaused && !document.hidden && surfaces.some((s) => s.active);
+    return !document.hidden && surfaces.some((s) => s.active);
   }
 
   function renderActive(now: number) {
@@ -398,17 +369,7 @@ export function initialiseDitherSurfaces() {
     cardResizeObserver.observe(grid);
   }
 
-  for (const toggle of toggles) {
-    toggle.addEventListener('click', () => {
-      userPaused = !userPaused;
-      writePausePreference(userPaused);
-      updateToggles();
-      syncLoop();
-    });
-  }
-
   document.addEventListener('visibilitychange', syncLoop);
 
-  if (surfaces.length > 0) updateToggles();
   syncLoop();
 }
