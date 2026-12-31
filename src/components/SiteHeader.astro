@@ -16,6 +16,12 @@ const { nameTarget } = Astro.props;
   <nav aria-label="Main">
     <a href={nameTarget ? '#projects' : '/projects/'}>Projects</a>
     <a href={site.github}>GitHub <span aria-hidden="true">↗</span></a>
+    <button class="motion-toggle" type="button" data-dither-toggle hidden aria-label="Pause motion" title="Pause motion">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z" />
+        <path class="play" d="M4.5 2.5l9 5.5-9 5.5z" />
+      </svg>
+    </button>
   </nav>
 </header>
 
@@ -26,6 +32,10 @@ const { nameTarget } = Astro.props;
   nav a { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--text); text-decoration: none; }
   nav a:hover, nav a:focus-visible { color: var(--fg); }
   nav span { color: var(--weak); }
+  .motion-toggle { display: inline-flex; width: 32px; min-height: 44px; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: var(--weak); cursor: pointer; }
+  .motion-toggle:hover, .motion-toggle:focus-visible { color: var(--fg); }
+  .motion-toggle[hidden] { display: none; }
+  .motion-toggle[aria-pressed="true"] .pause, .motion-toggle[aria-pressed="false"] .play { display: none; }
   .brand-name { font-size: 12px; font-weight: 600; }
   @media (max-width: 500px) {
     nav { font-size: 12px; }
