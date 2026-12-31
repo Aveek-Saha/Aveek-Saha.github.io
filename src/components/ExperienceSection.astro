@@ -3,6 +3,7 @@ import { site } from '../data/site';
 ---
 
 <section class="experience-section" aria-label="Experience and education">
+  <canvas class="dither-bg" data-dither="experience-radial" aria-hidden="true"></canvas>
   <div>
     <h2>Experience</h2>
     {site.experience.map((company) => (
@@ -32,7 +33,9 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .experience-section { display: grid; grid-template-columns: 1fr 1fr; gap: 68px; padding: 72px; border-top: 1px solid var(--border); }
+  .experience-section { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: 68px; padding: 72px; border-top: 1px solid var(--border); }
+  .experience-section > .dither-bg { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+  .experience-section > :not(canvas) { position: relative; z-index: 1; }
   h2 { margin: 0 0 28px; color: var(--fg); font: 650 clamp(24px, 3vw, 34px)/1.2 var(--sans); letter-spacing: -.04em; }
   article { padding: 20px 0; border-top: 1px solid var(--border); }
   h3, p { margin: 0; }

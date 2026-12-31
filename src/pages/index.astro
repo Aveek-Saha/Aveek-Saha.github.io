@@ -30,7 +30,6 @@ const featuredProjects = projects
     </section>
 
     <section class="statement section" id="about" aria-labelledby="about-title">
-      <canvas class="dither-bg" data-dither="about-radial" aria-hidden="true"></canvas>
       <h2 class="section-title" id="about-title">About</h2>
       <p><strong>{site.about.lead}</strong> {site.about.detail}</p>
     </section>
@@ -66,12 +65,9 @@ const featuredProjects = projects
   .hero .intro { max-width: 390px; text-wrap: balance; margin: 28px 0 30px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  .statement { position: relative; overflow: hidden; isolation: isolate; content-visibility: visible; }
-  .statement > .dither-bg { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
-  .statement > :not(canvas) { position: relative; z-index: 1; }
   .statement strong { color: var(--fg); font-weight: 550; }
   .statement h2 { margin-bottom: 24px; }
-  .statement > p { max-width: 740px; margin: 0; color: var(--text); font: 400 clamp(24px, 2.8vw, 34px)/1.3 var(--sans); letter-spacing: -.03em; }
+  .statement > p { margin: 0; color: var(--text); font: 400 clamp(24px, 2.8vw, 34px)/1.3 var(--sans); letter-spacing: -.03em; }
 
   .projects { border-top: 1px solid var(--border); scroll-margin-top: 76px; }
   .projects > header { padding: 56px 72px 40px; }

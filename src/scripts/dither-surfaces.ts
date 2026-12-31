@@ -10,7 +10,7 @@ const BAYER8: readonly (readonly number[])[] = [
 ];
 
 type Rgb = readonly [number, number, number];
-type DitherPresetId = 'hero-mesh' | 'about-radial' | 'footer-wave' | 'project-hover';
+type DitherPresetId = 'hero-mesh' | 'experience-radial' | 'footer-wave' | 'project-hover';
 
 interface DitherPreset {
   readonly colors: readonly Rgb[];
@@ -64,19 +64,19 @@ const PRESETS: Record<DitherPresetId, DitherPreset> = {
       return Math.max(0, Math.min(1, num / den));
     },
   },
-  'about-radial': {
-    // Midnight Steel Blue tucked into the open top-right corner
-    colors: ['#070708', '#0D1829', '#1A3454', '#2C5482', '#4778AD'].map(hexToRgb),
+  'experience-radial': {
+    // Warm Smoked Amber tucked into the top-left corner of Experience
+    colors: ['#070708', '#1C1208', '#3D250E', '#663C13', '#8C5319'].map(hexToRgb),
     stops: [0.0, 0.28, 0.56, 0.8, 1.0],
     cellPx: 3.6,
     periodSec: 15,
     shape(u, v, phase, widthPx) {
       const narrow = widthPx <= 800;
-      const dx = (u - 1.05) * (narrow ? 1.42 : 1.52);
-      const dy = (v + 0.16) * (narrow ? 1.48 : 1.05);
+      const dx = (u + 0.05) * (narrow ? 1.48 : 1.62);
+      const dy = (v + 0.14) * (narrow ? 1.52 : 1.18);
       const angle = Math.atan2(dy, dx);
       const wave = 0.04 * Math.sin(angle * 4 + phase) + 0.02 * Math.sin(angle * 7 - phase * 1.4);
-      const radius = narrow ? 0.52 : 0.74;
+      const radius = narrow ? 0.48 : 0.62;
       const dist = Math.hypot(dx, dy) + wave;
       return Math.max(0, Math.min(1, 1 - dist / radius));
     },
