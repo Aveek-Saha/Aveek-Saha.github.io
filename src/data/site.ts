@@ -2,7 +2,7 @@ export const site = {
   name: 'Aveek Saha',
   role: 'Software engineer at Akamai, building Kubernetes and AI infrastructure.',
   email: 'aveek.s98@gmail.com',
-  location: 'Boston, Massachusetts, USA · Bangalore, Karnataka, India',
+  locations: ['Boston, Massachusetts, USA', 'Bangalore, Karnataka, India'],
   about: {
     lead: "I build tools that help engineers deploy and manage their applications.",
     detail: "I’m interested in distributed systems, machine learning and natural language processing. In my spare time I paint, play football and hike.",

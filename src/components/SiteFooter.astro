@@ -3,7 +3,12 @@ import { site } from '../data/site';
 ---
 
 <footer>
-  <div><a href="/" aria-label="Home"><img src="/favicon.ico" alt="" width="30" height="30" /></a><span>{site.location}</span></div>
+  <div class="footer-origin">
+    <a href="/" aria-label="Home"><img src="/favicon.ico" alt="" width="30" height="30" /></a>
+    <ul class="locations" aria-label="Locations">
+      {site.locations.map((place) => <li>{place}</li>)}
+    </ul>
+  </div>
   <nav aria-label="Social links">
     <a href={`mailto:${site.email}`}>Email</a>
     {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
@@ -13,10 +18,11 @@ import { site } from '../data/site';
 </footer>
 
 <style>
-  footer { display: grid; grid-template-columns: 1fr auto; gap: 28px; padding: 38px 72px; border-top: 1px solid var(--border); color: var(--weak); font-size: 11px; }
-  footer div, nav { display: flex; gap: 18px; align-items: center; }
-  footer div a { flex: none; }
-  nav { font-size: 12px; }
+  footer { display: grid; grid-template-columns: 1fr auto; gap: 28px; padding: 38px 72px; border-top: 1px solid var(--border); color: var(--weak); font-size: 13px; }
+  .footer-origin, nav { display: flex; gap: 18px; align-items: center; }
+  .footer-origin a { flex: none; }
+  .locations { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+  nav { font-size: 13px; }
   footer > span { grid-column: 1 / -1; }
   @media (max-width: 800px) { footer { grid-template-columns: 1fr; padding: 38px 24px; } nav { flex-wrap: wrap; } footer > span { grid-column: auto; } }
 </style>

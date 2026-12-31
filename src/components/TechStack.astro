@@ -60,7 +60,7 @@ const technologies = [
   .tech-stack h2 { margin-bottom: 48px; }
   ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 8px 4px 28px; column-gap: clamp(30px, 4.7vw, 52px); row-gap: 48px; list-style: none; }
   li { position: relative; display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; }
-  li::after { position: absolute; z-index: 2; top: calc(100% + 9px); left: 50%; padding: 4px 7px; transform: translate(-50%, 3px); border-radius: 2px; background: var(--fg); color: var(--bg); content: attr(data-label); font: 600 11px/1.2 var(--mono); opacity: 0; pointer-events: none; transition: opacity .12s ease, transform .12s ease; white-space: nowrap; }
+  li::after { position: absolute; z-index: 2; top: calc(100% + 9px); left: 50%; padding: 4px 8px; transform: translate(-50%, 3px); border-radius: 3px; background: var(--fg); color: var(--bg); content: attr(data-label); font: 600 12px/1.2 var(--sans); opacity: 0; pointer-events: none; transition: opacity .12s ease, transform .12s ease; white-space: nowrap; }
   li:is(:hover, :focus)::after { transform: translate(-50%, 0); opacity: 1; }
   svg { width: 46px; height: 46px; color: #fff; fill: currentColor; }
 

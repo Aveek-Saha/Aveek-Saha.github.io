@@ -15,10 +15,9 @@ const projects = await getProjects();
       <h1>Projects</h1>
     </header>
     <ol>
-      {projects.map((project, index) => (
+      {projects.map((project) => (
         <li>
           <a href={projectPath(project)}>
-            <span class="number">{String(index + 1).padStart(2, '0')}</span>
             <ProjectIcon slug={project.slug} size={32} />
             <strong>{project.data.title}</strong>
             <span class="category">{project.data.category}</span>
@@ -35,18 +34,19 @@ const projects = await getProjects();
 <style>
   .projects-page { padding-top: 62px; }
   .projects-header { padding: 72px; border-bottom: 1px solid var(--border); }
-  .projects-header > a { font-size: 11px; }
-  h1 { margin: 48px 0 0; color: var(--fg); font: 650 clamp(56px, 9vw, 96px)/.95 var(--sans); letter-spacing: -.065em; }
+  .projects-header > a { font-size: 13px; }
+  h1 { margin: 36px 0 0; color: var(--fg); font: 650 clamp(56px, 9vw, 96px)/.95 var(--sans); letter-spacing: -.065em; }
   ol { margin: 0; padding: 0; list-style: none; }
   li { border-bottom: 1px solid var(--border); }
-  li > a { display: grid; grid-template-columns: 38px 48px minmax(180px, 1.4fr) minmax(150px, 1fr) 120px 18px; align-items: center; gap: 18px; min-height: 82px; padding: 12px 72px; color: var(--weak); font-size: 11px; text-decoration: none; }
+  li > a { display: grid; grid-template-columns: 40px minmax(180px, 1.5fr) minmax(140px, 1fr) auto 18px; align-items: center; gap: 20px; min-height: 78px; padding: 12px 72px; color: var(--weak); font-size: 13px; text-decoration: none; }
   li > a:is(:hover,:focus-visible) { background: var(--hover); color: var(--fg); }
-  strong { color: var(--fg); font: 600 17px var(--sans); }
-  time { font-size: 10px; }
+  strong { overflow: hidden; color: var(--fg); font: 600 17px var(--sans); text-overflow: ellipsis; white-space: nowrap; }
+  .category, time { white-space: nowrap; }
+  time { font-variant-numeric: tabular-nums; text-align: right; }
   @media (max-width: 800px) {
     .projects-page { padding-top: 58px; }
     .projects-header { padding: 56px 24px; }
-    li > a { grid-template-columns: 24px 32px minmax(0, 1fr) 18px; gap: 12px; padding-inline: 24px; }
+    li > a { grid-template-columns: 32px minmax(0, 1fr) 18px; gap: 12px; padding-inline: 24px; }
     .category, time { display: none; }
   }
 </style>
