@@ -17,7 +17,7 @@ interface DitherPreset {
   readonly stops: readonly number[];
   readonly cellPx: number;
   readonly periodSec: number;
-  shape(u: number, v: number, phase: number, widthPx: number): number;
+  shape(u: number, v: number, phase: number, widthPx: number, heightPx: number): number;
 }
 
 function hexToRgb(hex: string): Rgb {
@@ -65,20 +65,20 @@ const PRESETS: Record<DitherPresetId, DitherPreset> = {
     },
   },
   'experience-radial': {
-    // Warm Smoked Amber tucked into the top-left corner of Experience
+    // Warm Smoked Amber tucked into the top-left corner of Experience (CSS-pixel space so mobile stacking never stretches it)
     colors: ['#070708', '#1C1208', '#3D250E', '#663C13', '#8C5319'].map(hexToRgb),
     stops: [0.0, 0.28, 0.56, 0.8, 1.0],
     cellPx: 3.6,
     periodSec: 15,
-    shape(u, v, phase, widthPx) {
-      const narrow = widthPx <= 800;
-      const dx = (u + 0.05) * (narrow ? 1.48 : 1.62);
-      const dy = (v + 0.14) * (narrow ? 1.52 : 1.18);
+    shape(u, v, phase, widthPx, heightPx) {
+      const rx = Math.min(widthPx * 0.62, 420);
+      const ry = Math.min(widthPx * 0.5, 320);
+      const dx = (u * widthPx + rx * 0.08) / rx;
+      const dy = (v * heightPx + ry * 0.16) / ry;
       const angle = Math.atan2(dy, dx);
       const wave = 0.04 * Math.sin(angle * 4 + phase) + 0.02 * Math.sin(angle * 7 - phase * 1.4);
-      const radius = narrow ? 0.48 : 0.62;
       const dist = Math.hypot(dx, dy) + wave;
-      return Math.max(0, Math.min(1, 1 - dist / radius));
+      return Math.max(0, Math.min(1, 1 - dist));
     },
   },
   'footer-wave': {
@@ -124,6 +124,7 @@ interface DitherSurface {
   cols: number;
   rows: number;
   widthPx: number;
+  heightPx: number;
   image: ImageData | null;
   active: boolean;
 }
@@ -136,6 +137,7 @@ function sizeSurface(surface: DitherSurface, host: HTMLElement | null) {
   const cols = Math.max(1, Math.ceil(width / surface.preset.cellPx));
   const rows = Math.max(1, Math.ceil(height / surface.preset.cellPx));
   surface.widthPx = width;
+  surface.heightPx = height;
 
   if (cols !== surface.cols || rows !== surface.rows) {
     surface.cols = cols;
@@ -147,7 +149,7 @@ function sizeSurface(surface: DitherSurface, host: HTMLElement | null) {
 }
 
 function drawSurface(surface: DitherSurface, elapsedSec: number) {
-  const { cols, rows, image, preset, ctx, widthPx } = surface;
+  const { cols, rows, image, preset, ctx, widthPx, heightPx } = surface;
   if (!image) return;
 
   const data = image.data;
@@ -163,7 +165,7 @@ function drawSurface(surface: DitherSurface, elapsedSec: number) {
     const bayerRow = BAYER8[y & 7];
     for (let x = 0; x < cols; x++) {
       const u = (x + 0.5) * invCols;
-      const val = preset.shape(u, v, phase, widthPx);
+      const val = preset.shape(u, v, phase, widthPx, heightPx);
       let color = colors[0];
       if (val > 0.0001) {
         if (val >= 0.9999) {
@@ -283,6 +285,7 @@ export function initialiseDitherSurfaces() {
       cols: 0,
       rows: 0,
       widthPx: 0,
+      heightPx: 0,
       image: null,
       active: false,
     };
@@ -310,6 +313,7 @@ export function initialiseDitherSurfaces() {
       cols: 0,
       rows: 0,
       widthPx: 0,
+      heightPx: 0,
       image: null,
       active: false,
     };
